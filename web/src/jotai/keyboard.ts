@@ -8,3 +8,6 @@ export const isKeyboardOpenAtom = atom(false);
 
 // leader key code for bypassing browser shortcuts (empty string means disabled)
 export const leaderKeyAtom = atom('');
+
+// is the phone's own keyboard open for typing on the remote host
+export const isMobileInputOpenAtom = atom(false);

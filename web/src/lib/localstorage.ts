@@ -13,6 +13,8 @@ const SKIP_BROWSER_NOTIFICATION_KEY = 'nano-kvm-skip-browser-notification';
 const MENU_DISABLED_ITEMS_KEY = 'nano-kvm-menu-disabled-items';
 const MENU_AUTO_HIDE_KEY = 'nano-kvm-menu-auto-hide';
 const POWER_CONFIRM_KEY = 'nano-kvm-power-confirm';
+const TEXT_INPUT_LAYOUT_KEY = 'nano-kvm-text-input-layout';
+const TEXT_INPUT_UNICODE_KEY = 'nano-kvm-text-input-unicode';
 
 type ItemWithExpiry = {
   value: string;
@@ -173,4 +175,21 @@ export function getPowerConfirm() {
 
 export function setPowerConfirm(enabled: boolean) {
   localStorage.setItem(POWER_CONFIRM_KEY, String(enabled));
+}
+
+export function getTextInputLayout() {
+  return localStorage.getItem(TEXT_INPUT_LAYOUT_KEY);
+}
+
+export function setTextInputLayout(layout: string) {
+  localStorage.setItem(TEXT_INPUT_LAYOUT_KEY, layout);
+}
+
+// Sending characters that have no key, such as Japanese, by code point. On unless turned off.
+export function getTextInputUnicode() {
+  return localStorage.getItem(TEXT_INPUT_UNICODE_KEY) !== 'false';
+}
+
+export function setTextInputUnicode(enabled: boolean) {
+  localStorage.setItem(TEXT_INPUT_UNICODE_KEY, String(enabled));
 }

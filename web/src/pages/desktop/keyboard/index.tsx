@@ -4,6 +4,7 @@ import { useAtomValue } from 'jotai';
 import { getOperatingSystem } from '@/lib/browser.ts';
 import { KeyboardReport } from '@/lib/keyboard.ts';
 import { isModifier } from '@/lib/keymap';
+import { TEXT_INPUT_ATTR } from '@/lib/text-input.ts';
 import { client, MessageEvent } from '@/lib/websocket.ts';
 import { isKeyboardEnableAtom } from '@/jotai/keyboard.ts';
 
@@ -46,8 +47,13 @@ export const Keyboard = () => {
     window.addEventListener('blur', handleBlur);
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
+    // Keys typed into the phone keyboard field are sent by the mobile input itself
+    function isFromTextInput(event: Event) {
+      return (event.target as HTMLElement | null)?.hasAttribute?.(TEXT_INPUT_ATTR) ?? false;
+    }
+
     function handleKeyDown(event: KeyboardEvent) {
-      if (!isKeyboardEnabled) return;
+      if (!isKeyboardEnabled || isFromTextInput(event)) return;
       if (isComposing.current || event.isComposing) return;
 
       event.preventDefault();
@@ -70,7 +76,7 @@ export const Keyboard = () => {
     }
 
     function handleKeyUp(event: KeyboardEvent) {
-      if (!isKeyboardEnabled) return;
+      if (!isKeyboardEnabled || isFromTextInput(event)) return;
       if (isComposing.current || event.isComposing) return;
 
       event.preventDefault();
@@ -100,11 +106,13 @@ export const Keyboard = () => {
       sendKeyEvent('keyup', code);
     }
 
-    function handleCompositionStart() {
+    function handleCompositionStart(event: CompositionEvent) {
+      if (isFromTextInput(event)) return;
       isComposing.current = true;
     }
 
-    function handleCompositionEnd() {
+    function handleCompositionEnd(event: CompositionEvent) {
+      if (isFromTextInput(event)) return;
       isComposing.current = false;
     }
 

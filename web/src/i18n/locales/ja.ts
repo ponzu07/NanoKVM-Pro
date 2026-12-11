@@ -53,6 +53,13 @@ const ja = {
       placeholder: '入力してください',
       submit: '送信',
       virtual: 'キーボード',
+      mobile: {
+        open: 'スマホのキーボードで入力',
+        close: 'キーボードを閉じる',
+        unicode: '日本語をそのまま送る(接続先がLinuxのとき)',
+        asciiOnly:
+          '日本語は送っていません。「あ」を押すと、日本語もそのまま送ります(接続先がLinuxのとき)。'
+      },
       ctrlaltdel: 'Ctrl+Alt+Del'
     },
     mouse: {
