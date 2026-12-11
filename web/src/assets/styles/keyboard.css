@@ -117,3 +117,27 @@
 .hg-candidate-box {
   display: none !important;
 }
+
+/* Phones: shrink the main keyboard to the screen width instead of overflowing */
+@media (max-width: 660px) {
+  .simple-keyboard-main.simple-keyboard {
+    width: 100%;
+    min-width: 0;
+    padding: 3px;
+  }
+
+  .simple-keyboard-main.simple-keyboard .hg-button {
+    min-width: 0;
+    height: 36px;
+    padding: 0 2px;
+    font-size: 12px;
+  }
+
+  .simple-keyboard-main.simple-keyboard .hg-button:not(:last-child) {
+    margin-right: 3px;
+  }
+
+  .simple-keyboard-main.simple-keyboard .hg-row:not(:last-child) {
+    margin-bottom: 3px;
+  }
+}

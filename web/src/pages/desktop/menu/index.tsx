@@ -16,6 +16,7 @@ import { Fullscreen } from './fullscreen';
 import { Image } from './image';
 import { Keyboard } from './keyboard';
 import { Microphone } from './microphone';
+import { MobileKeyboard } from './mobile-keyboard';
 import { Mouse } from './mouse';
 import { Collapse, Expand } from './operations';
 import { Power } from './power';
@@ -92,7 +93,8 @@ export const Menu = () => {
         <div className="sticky top-[10px] flex w-full justify-center">
           <div
             className={clsx(
-              'h-[36px] items-center rounded bg-neutral-800/80 pl-1 pr-2 transition-all duration-300',
+              // On narrow screens the bar scrolls sideways instead of running off the screen
+              'h-[36px] max-w-[calc(100vw-16px)] items-center overflow-x-auto rounded bg-neutral-800/80 pl-1 pr-2 transition-all duration-300 [scrollbar-width:none] [&>*]:flex-shrink-0',
               isMenuExpanded ? 'flex' : 'hidden',
               isMenuHidden ? '-translate-y-[110%] opacity-80' : 'translate-y-0 opacity-100'
             )}
@@ -110,6 +112,7 @@ export const Menu = () => {
             {['volume', 'microphone'].some(isEnabled) && <Divider type="vertical" />}
 
             <Keyboard />
+            <MobileKeyboard />
             <Mouse />
             <Divider type="vertical" />
 

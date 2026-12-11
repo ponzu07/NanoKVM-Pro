@@ -203,7 +203,7 @@ export const VirtualKeyboard = () => {
         <Drawer.Content
           className={clsx(
             'fixed bottom-0 left-0 right-0 z-[999] mx-auto overflow-hidden rounded bg-white outline-none',
-            isBigScreen ? 'w-[820px]' : 'w-[650px]'
+            isBigScreen ? 'w-[820px]' : 'w-[650px] max-w-full'
           )}
         >
           <Drawer.Title className="m-0">

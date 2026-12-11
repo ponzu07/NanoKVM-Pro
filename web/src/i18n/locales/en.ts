@@ -118,6 +118,13 @@ const en = {
       placeholder: 'Please input',
       submit: 'Submit',
       virtual: 'Keyboard',
+      mobile: {
+        open: 'Type with phone keyboard',
+        close: 'Close keyboard',
+        unicode: 'Send other characters as they are (Linux remote)',
+        asciiOnly:
+          'Characters without a key were not sent. Turn on "あ" to send them as they are (Linux remote).'
+      },
       shortcut: {
         title: 'Shortcuts',
         custom: 'Custom',
