@@ -13,6 +13,7 @@ import { Head } from '@/components/head.tsx';
 import { Keyboard } from './keyboard';
 import { Menu } from './menu';
 import { Message } from './message.tsx';
+import { MobileInput } from './mobile-input';
 import { Mouse } from './mouse';
 import { initializeMouseInputLifecycle, releaseMouseInput } from './mouse/lifecycle.ts';
 import { Notification } from './notification.tsx';
@@ -69,6 +70,7 @@ export const Desktop = () => {
           <Screen />
           <Mouse />
           <Keyboard />
+          <MobileInput />
         </>
       )}
 
